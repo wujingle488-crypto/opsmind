@@ -1,0 +1,22 @@
+# 后端
+backend/target/
+*.log
+data/
+backend/.env
+tools/
+
+# 前端
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# 系统
+.DS_Store
+Thumbs.db
+erl_crash.dump
+frontend/erl_crash.dump

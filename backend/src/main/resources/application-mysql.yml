@@ -1,0 +1,11 @@
+# 正式环境：MySQL 8 + Qdrant（docker-compose 一键启动）
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/opsmind?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: opsmind123
+
+opsmind:
+  vector:
+    store: qdrant

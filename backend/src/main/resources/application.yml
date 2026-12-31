@@ -1,0 +1,89 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+
+spring:
+  application:
+    name: opsmind
+  profiles:
+    # 默认使用免安装演示环境（H2 + 内存向量库）；完整环境请切换为 mysql
+    active: dev
+  servlet:
+    multipart:
+      max-file-size: 30MB
+      max-request-size: 30MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+  rabbitmq:
+    host: 127.0.0.1
+    port: 5672
+    username: guest
+    password: guest
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+sa-token:
+  token-name: opsmind-token
+  timeout: 604800
+  active-timeout: -1
+  is-concurrent: true
+  is-share: false
+  token-style: uuid
+  is-log: false
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+opsmind:
+  # 知识库文件保存目录
+  upload-dir: ./data/kb
+  ai:
+    # 是否启用真实大模型；未配置 api-key 时自动降级为本地规则引擎，保证离线也能演示
+    enabled: true
+    base-url: https://api.deepseek.com/v1
+    api-key: ${DEEPSEEK_API_KEY:}
+    chat-model: deepseek-chat
+    temperature: 0.3
+    max-tokens: 2048
+    # 向量化模型：可选 qwen(通义 text-embedding-v3) / openai 兼容 / local(本地哈希向量，离线可用)
+    embedding-provider: local
+    embedding-base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    embedding-api-key: ${DASHSCOPE_API_KEY:}
+    embedding-model: text-embedding-v3
+    embedding-dimension: 1024
+  rag:
+    top-k: 4
+    # 粗排召回条数：先多召回，再由大模型精排，缓解“相似度高但答不上”的问题
+    recall-k: 10
+    # 未配置大模型 API Key 时重排序会自动跳过
+    rerank: true
+    # 本地哈希向量的相似度基线偏高（无关问题也有 0.54 左右），离线演示取 0.35 兜底；
+    # 接入真实 Embedding 后可调到 0.5
+    min-score: 0.35
+    chunk-size: 500
+    chunk-overlap: 80
+    child-size: 220
+    child-overlap: 40
+    parent-size: 800
+    parent-overlap: 80
+    rrf-k: 60
+  vector:
+    # qdrant / memory
+    store: memory
+    qdrant-host: localhost
+    qdrant-port: 6334
+    collection: opsmind_kb
